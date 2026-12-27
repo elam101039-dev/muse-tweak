@@ -12,7 +12,7 @@ jobs:
         run: unzip -q xmwk-app.zip
       - name: Build HideBar.dylib
         run: |
-          clang -arch arm64 -isysroot "$(xcrun --sdk iphoneos --show-sdk-path)" -miphoneos-version-min=18.0 -dynamiclib -framework UIKit -framework Foundation xmwk-app/tweak/tweak.m -o HideBar.dylib
+          clang -arch arm64 -isysroot "$(xcrun --sdk iphoneos --show-sdk-path)" -miphoneos-version-min=18.0 -dynamiclib -framework UIKit -framework Foundation -framework CoreGraphics xmwk-app/tweak/tweak.m -o HideBar.dylib
           ls -lh HideBar.dylib
           file HideBar.dylib
       - uses: actions/upload-artifact@v4
